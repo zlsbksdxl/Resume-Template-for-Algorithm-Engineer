@@ -1,0 +1,121 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 以下姓名、机构、经历与数据均为虚构示例。请按实际情况替换后再投递。
+\documentclass[UTF8,a4paper,10pt,fontset=none]{ctexart}
+\usepackage{resume}
+
+\newcommand{\candidateName}{林知远}
+\newcommand{\candidateEmail}{lin.zhiyuan@example.com}
+\hypersetup{pdftitle={算法工程师简历模板},pdfauthor={}}
+
+\begin{document}
+\resumeBody
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 基本信息}}
+\vspace{-0.5cm}
+\noindent
+\begin{minipage}[c]{0.36\linewidth}
+  姓名：\candidateName\quad\textcolor{resumeAccent}{\footnotesize 示例}\par
+  所在城市：云汀市\par
+  \textbf{求职意向：视觉算法工程师}
+\end{minipage}%
+\begin{minipage}[c]{0.50\linewidth}
+  电话：1XX XXXX XXXX\par
+  邮箱：\href{mailto:\candidateEmail}{\candidateEmail}\par
+  作品集：\href{https://example.com/portfolio}{example.com/portfolio}
+\end{minipage}%
+\begin{minipage}[c]{0.14\linewidth}
+  \raggedleft
+  \vspace{0.1cm}
+  % 可添加 images/photo.jpg 来替换占位框。
+  \IfFileExists{images/photo.jpg}{%
+    \includegraphics[width=22.5mm,height=30mm,keepaspectratio]{images/photo.jpg}%
+  }{%
+    \begin{tikzpicture}
+      \draw[fill=resumeSectionFill!40!white,draw=resumeSectionBorder]
+        (0,0) rectangle (22.5mm,30mm);
+      \node[text=resumeAccent] at (11.25mm,15mm) {照片占位};
+    \end{tikzpicture}%
+  }
+\end{minipage}\par
+\vspace{-0.5cm}
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 教育背景}}
+\educationEntry{岚川科技大学}{硕士}
+  {\makebox[10em][l]{信息工程学院}\,·\,计算机技术}
+  {2022.09-2025.06}
+\educationEntry{云汀理工大学}{本科}
+  {\makebox[10em][l]{计算机学院}\,·\,软件工程}
+  {2018.09-2022.06}
+
+\resumeParagraph{工具与框架：}Python、PyTorch、OpenCV、C++、Linux、Git、Docker、ONNX Runtime\par
+\resumeParagraph{算法与方法：}目标检测、语义分割、模型蒸馏、数据增强、量化与推理性能分析\par
+\resumeParagraph{研究方向：}工业视觉、轻量化视觉模型\hfill
+\textbf{英语水平：}CET-6，可阅读英文技术文档\par
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 实习经历}}
+\projectEntry{{\fontsize{11pt}{13pt}\selectfont 青屿视觉科技}}{视觉算法实习生}{2024.08-2024.12}
+\begin{resumeItems}
+  \item \textbf{缺陷检测：}负责表面缺陷检测模型的训练与误检分析。按产线、材质和光照条件划分验证集，针对划痕、污渍和反光区域整理难例，补充负样本并调整置信度阈值。在相同误报率下，验证集召回率由 83\% 提升至 89\%。
+  \item \textbf{部署验证：}将模型导出为 ONNX，统一训练与推理端的缩放、归一化和坐标还原逻辑。使用固定分辨率和批大小记录端到端延迟，结合逐阶段计时定位预处理瓶颈，单张图像的 P95 延迟由 52 ms 降至 41 ms。
+\end{resumeItems}
+
+\projectEntry{{\fontsize{11pt}{13pt}\selectfont 松桥工业智能}}{数据算法实习生}{2023.07-2023.10}
+\begin{resumeItems}
+  \item \textbf{标注质检：}维护零件识别数据集，编写脚本检测越界框、空标签和类别映射错误。对同一相机连续拍摄的图像做近重复筛查，并以零件批次为单位拆分训练集和验证集，减少相似图像跨集出现。
+  \item \textbf{回归测试：}按零件类别和拍摄工位整理固定测试样本，生成混淆矩阵和误判样例图，定位长尾类别的退化。
+\end{resumeItems}
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 论文经历}}
+\resumeEntry{Compact Surface Defect Segmentation with Edge Guidance}{第一作者\quad 2024.02-2024.11}
+\begin{resumeItems}
+  \item \textbf{方法设计：}在轻量级编码器上加入边缘辅助分支，训练时用标注掩码生成边缘监督，推理时只保留分割输出。对比不同特征层和边缘损失权重，分析细长划痕与小面积缺陷的分割误差。
+  \item \textbf{实验评估：}固定输入尺寸与训练配置，与基线模型相比，平均交并比提高 3.2 个百分点，参数量增加约 5\%。
+\end{resumeItems}
+
+\resumeEntry{Cross-Batch Evaluation for Visual Inspection}{第二作者\quad 2023.11-2024.04}
+\begin{resumeItems}
+  \item \textbf{评测设计：}按采集批次拆分数据，编写脚本对比同批与跨批测试集，量化光照变化和相机位置偏移对召回率的影响。
+\end{resumeItems}
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 项目经历}}
+\projectEntry{{\fontsize{11pt}{13pt}\selectfont 产线图像巡检工具}}{负责推理与后处理}{2024.09-2025.03}
+\begin{resumeItems}
+  \item \textbf{推理流程：}实现多目录批量读取、图像预处理、模型推理与结果导出。用配置文件管理模型路径、输入尺寸与类别阈值，输出包含缺陷类别、坐标和置信度的 CSV，便于质量人员复核。
+  \item \textbf{异常处理：}分类记录坏图、超时和推理失败，支持断点续跑，并通过样本测试验证重试后结果与原文件的对应关系。
+\end{resumeItems}
+
+\projectEntry{{\fontsize{11pt}{13pt}\selectfont 轻量级文档版面识别}}{独立完成}{2024.04-2024.08}
+\begin{resumeItems}
+  \item \textbf{模型训练：}使用公开文档数据训练检测模型，区分标题、段落、表格和图像区域。对旋转、低清晰度和密集排版样本做专项增强，对照验证小区域的召回率与误检类型。
+  \item \textbf{输出校验：}将识别结果按阅读顺序导出为 JSON，用双栏、跨栏表格和空白页样本验证结果顺序与完整性。
+\end{resumeItems}
+
+\projectEntry{{\fontsize{11pt}{13pt}\selectfont 小目标检测评测工具}}{核心开发}{2023.12-2024.03}
+\begin{resumeItems}
+  \item \textbf{指标实现：}读取统一格式的检测结果，按目标面积和遮挡程度统计 AP 与召回率。添加标注框与预测框的对照图，帮助定位重复检测、类别混淆和定位偏差。
+  \item \textbf{工具交付：}编写命令行入口、示例配置和输入格式说明，支持对两次实验生成同口径的对比表，记录参数与数据版本，便于复现实验。
+\end{resumeItems}
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 获奖情况}}
+\noindent
+\begin{minipage}[t]{0.455\linewidth}
+  \begin{awardItems}
+    \item 校级研究生学业奖学金一等奖（2024）
+    \item 校级工程实践竞赛二等奖（2023）
+  \end{awardItems}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\linewidth}
+  \begin{awardItems}
+    \item 区域高校视觉应用竞赛三等奖（2023）
+    \item 学院优秀毕业设计（2022）
+  \end{awardItems}
+\end{minipage}
+
+\resumeSectionLeft{{\fontsize{13pt}{14pt}\selectfont 其他经历}}
+\begin{resumeItems}
+  \item \textbf{实验室协作：}维护组内复现实验清单，整理环境配置及常见问题，协助新成员完成首次模型训练。
+  \item \textbf{学生工作：}参与组织学院技术分享活动，负责讲者沟通、会场协调和活动资料归档。
+\end{resumeItems}
+
+\end{document}

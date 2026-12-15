@@ -1,0 +1,99 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resume}[2026/11/18 Compact Chinese resume]
+\RequirePackage{iftex}
+\ifXeTeX\else
+  \PackageError{resume}{Please compile with XeLaTeX}{Select XeLaTeX as the compiler.}
+\fi
+\RequirePackage[left=8mm,right=8mm,top=6mm,bottom=6mm]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{amssymb}
+\RequirePackage{enumitem}
+\RequirePackage{hyperref}
+\hypersetup{hidelinks,unicode=true,pdfdisplaydoctitle=true}
+
+% TeX Live / Overleaf 自带字体，不依赖 Windows 专有字体。
+\setmainfont{texgyreheros-regular.otf}[
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf]
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
+\definecolor{resumeAccent}{HTML}{4E7282}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8mm}
+\setlength{\emergencystretch}{2em}
+\newcommand{\resumeBody}{\fontsize{9}{9.5}\selectfont}
+
+\definecolor{resumeSectionFill}{HTML}{DFE7ED}
+\definecolor{resumeSectionText}{HTML}{202224}
+\definecolor{resumeSectionBorder}{HTML}{C2C5C8}
+\definecolor{resumeRuleBlue}{HTML}{B5D0E7}
+
+\newcommand{\resumeSection}[1]{%
+  \par\addvspace{1.8mm}%
+  \noindent
+  \begin{tikzpicture}[baseline=(badge.base)]
+    \node[
+      top color=white!55!resumeSectionFill,
+      bottom color=resumeSectionFill,
+      fill opacity=0.90,
+      text opacity=1,
+      text=resumeSectionText,
+      rounded corners=3.5pt,
+      inner sep=\fboxsep,
+      outer sep=0pt
+    ] (badge) {%
+      \parbox[c][6mm][c]{21mm}{%
+        \hspace{1.2mm}\bfseries\fontsize{10.5}{12}\selectfont #1}};
+    \pgfresetboundingbox
+    \path[use as bounding box]
+      (badge.south west) rectangle (badge.north east);
+  \end{tikzpicture}%
+  \begin{tikzpicture}[baseline=0pt]
+  \shade[
+    left color=resumeSectionFill!85!resumeRuleBlue,
+right color=white!30!resumeSectionFill,
+opacity=0.76
+  ] (0pt,0pt) rectangle
+    (\the\dimexpr\linewidth-21mm-2\fboxsep\relax,1pt);
+\end{tikzpicture}%
+  \par\nobreak\vspace{1mm}}
+
+\newcommand{\resumeSectionLeft}[1]{%
+  \par\begingroup
+    \addtolength{\leftskip}{-1.2mm}%
+    \addtolength{\linewidth}{1mm}%
+    \resumeSection{#1}%
+  \endgroup
+}
+
+
+\newcommand{\educationEntry}[4]{%
+  \noindent\makebox[0.21\linewidth][l]{\textbf{#1}}%
+  \makebox[0.21\linewidth][l]{#2}%
+  \makebox[0.35\linewidth][l]{#3}\hfill #4\par}
+\newcommand{\resumeParagraph}[1]{\noindent\textbf{#1}}
+\newcommand{\resumeEntry}[2]{%
+  \noindent\textbf{#1}\hfill\mbox{#2}\par\nobreak}
+\newcommand{\resumeSubheading}[1]{%
+  \par\addvspace{0.4mm}\noindent\textbf{#1}\par\nobreak}
+\newcommand{\projectEntry}[3]{%
+  \par\addvspace{0.7mm}%
+  \sbox\@tempboxa{\textbf{#1}\quad #2\quad #3}%
+  \ifdim\wd\@tempboxa>\linewidth
+    \noindent\textbf{#1}\par\nobreak
+    \noindent\hfill #2\qquad #3\par\nobreak
+  \else
+    \noindent\textbf{#1}\hfill #2\qquad #3\par\nobreak
+  \fi}
+
+\newlist{resumeItems}{itemize}{1}
+\setlist[resumeItems]{label=\textbullet,leftmargin=1.15em,
+  labelsep=0.4em,itemsep=0.8mm,topsep=0.8mm,parsep=0pt,partopsep=0pt,
+  before={\fontsize{9pt}{9pt}\selectfont}}
+\newlist{awardItems}{itemize}{1}
+\setlist[awardItems]{label=\textbullet,leftmargin=1.1em,
+  labelsep=0.3em,itemsep=0.15mm,topsep=0pt,parsep=0pt,partopsep=0pt,
+  before=\fontsize{8.5}{11.4}\selectfont}
